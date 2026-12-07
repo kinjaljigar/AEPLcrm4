@@ -101,7 +101,11 @@ if (!empty($ticket->assigned_users)) {
                     </form>
                 <?php endif; ?>
 
-                <?php if ($is_assigned && $ticket->status !== 'closed'): ?>
+                <?php
+                $u_type = $view_data['admin_session']['u_type'] ?? '';
+                $can_close = $is_creator || in_array($u_type, ['Master Admin', 'Super Admin', 'Bim Head']);
+                ?>
+                <?php if ($can_close && $ticket->status !== 'closed'): ?>
                     <br />
                     <a href="<?= site_url('ticket/close/' . $ticket->id . (!empty($from) ? '?from=' . $from : '')) ?>" onclick="return confirm('Close this ticket?')" class="btn btn-success btn-md">Close Ticket</a>
                 <?php endif; ?>

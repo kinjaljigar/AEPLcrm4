@@ -5492,7 +5492,13 @@ class Api extends BaseController
                     //     $ew_data[] = ['', '', '', '<b>Total Hours:</b>', '', '', '', '<b>' . number_format($this->convertHours($ew_raw_total), 2) . '</b>', ''];
                     // }
                 }
-                echo json_encode(['draw' => intval($draw), 'recordsTotal' => count($ew_data), 'recordsFiltered' => count($ew_data), 'data' => $ew_data]);
+                echo json_encode([
+                    'draw'            => intval($draw),
+                    'recordsTotal'    => count($ew_data),
+                    'recordsFiltered' => count($ew_data),
+                    'data'            => $ew_data,
+                    'total_hours'     => number_format($this->convertHours($ew_raw_total), 2),
+                ]);
                 break;
 
             case 'projectprofitloss':

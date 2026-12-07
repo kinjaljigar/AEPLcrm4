@@ -66,6 +66,9 @@
                             <tr><td colspan="7">Please select a <b>Project</b> (or Employee) and click <b>Show Report</b>. Date range is optional.</td></tr>
                         </tbody>
                     </table>
+                    <div id="total_hrs_row" style="display:none; text-align:right; background:#1F4E79; color:#fff; font-weight:bold; padding:8px 12px; margin-top:-1px; border:1px solid #1F4E79;">
+                        Total Hours Worked: &nbsp;<span id="total_hrs_val">-</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -151,7 +154,17 @@ function LoadData() {
         "oLanguage": {
             "sEmptyTable": "No work records found for the selected criteria.",
         },
+        "drawCallback": function(settings) {
+            var json = settings.json;
+            if (json && json.total_hours && json.total_hours !== '0.00') {
+                $('#total_hrs_val').text(json.total_hours + ' hrs');
+                $('#total_hrs_row').show();
+            } else {
+                $('#total_hrs_row').hide();
+            }
+        },
     };
+    $('#total_hrs_row').hide();
     if (dataTable != null) {
         dataTable.destroy();
     }

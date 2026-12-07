@@ -2,6 +2,9 @@
 $token        = isset($view_data['token'])   ? $view_data['token']   : '';
 $tickets      = isset($view_data['tickets']) ? $view_data['tickets'] : [];
 $show_closed_cols = (isset($view_data['status']) && $view_data['status'] === 'closed');
+$current_u_id   = $view_data['admin_session']['u_id'] ?? 0;
+$current_u_type = $view_data['admin_session']['u_type'] ?? '';
+$is_admin_role  = in_array($current_u_type, ['Master Admin', 'Super Admin', 'Bim Head']);
 ?>
 
 <div class="content-wrapper">
@@ -95,7 +98,9 @@ $show_closed_cols = (isset($view_data['status']) && $view_data['status'] === 'cl
                                 <td>
                                     <a href="<?= site_url('ticket/view/' . $ticket->id . '?from=assign') ?>" class="btn btn-primary btn-md"><i class="fa fa-eye"></i></a>
                                     <?php if ($ticket->status == 'open' || $ticket->status == 'pending'): ?>
+                                        <?php if ($is_admin_role || $ticket->u_id == $current_u_id): ?>
                                         <a href="<?= site_url('ticket/close/' . $ticket->id . '?from=assign') ?>" class="btn btn-success btn-md" onclick="return confirm('Are you sure you want to close this ticket?')"><i class="fa fa-close"></i></a>
+                                        <?php endif; ?>
                                     <?php else: ?>
                                         &nbsp;
                                         <a href="<?= site_url('ticket/deleteassign/' . $ticket->id) ?>" class="btn btn-danger btn-md" onclick="return confirm('Are you sure?')"><i class="fa fa-trash"></i></a>
