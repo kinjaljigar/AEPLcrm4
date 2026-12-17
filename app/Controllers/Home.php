@@ -1482,6 +1482,7 @@ class Home extends BaseController
                 echo '<tr><td colspan="' . $total_cols . '" ' . $td . '>No Tasks</td></tr>';
             } else {
                 $task_sr = 1;
+                $project_raw_total = 0;
                 foreach ($tasks_list as $task) {
                     $assigns = $assigns_all[$task['t_id']] ?? [];
                     $total_hrs = 0;
@@ -1497,7 +1498,8 @@ class Home extends BaseController
                         foreach ($assigns as $assign) {
                             $raw        = $hours_all[$task['t_id']][$assign['tu_u_id']] ?? 0;
                             $hrs        = $convertHours($raw);
-                            $total_hrs += $raw;   // sum raw decimal hours, not H.MM values
+                            $total_hrs += $raw;
+                            $project_raw_total += $raw;
                             echo '<tr>';
                             if ($first_row) {
                                 echo '<td ' . $td . '>' . $task_sr . '</td>';
@@ -1512,7 +1514,7 @@ class Home extends BaseController
                             if ($show_value) echo '<td ' . $td . '></td>';
                             echo '</tr>';
                         }
-                        // Total row
+                        // Task total row
                         echo '<tr>';
                         echo '<td ' . $tdTotal . '></td><td ' . $tdTotal . '></td>';
                         echo '<td colspan="2" ' . $tdTotal . '>TOTAL HRS - ' . number_format($convertHours($total_hrs), 2) . '</td>';
@@ -1522,6 +1524,13 @@ class Home extends BaseController
                     }
                     $task_sr++;
                 }
+
+                // Project grand total row
+                $tdProjTotal = 'style="font-family:Arial;font-size:10pt;font-weight:bold;background-color:#1F4E79;color:#FFFFFF;padding:3px 6px;border:1px solid #999;"';
+                echo '<tr>';
+                echo '<td colspan="2" ' . $tdProjTotal . '>PROJECT TOTAL HRS</td>';
+                echo '<td colspan="' . ($total_cols - 2) . '" ' . $tdProjTotal . '>' . number_format($convertHours($project_raw_total), 2) . ' hrs</td>';
+                echo '</tr>';
             }
 
             // Blank separator row between projects

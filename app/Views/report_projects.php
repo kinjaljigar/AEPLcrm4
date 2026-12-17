@@ -66,7 +66,8 @@
                             <?php } ?>
                             <th>Project Category</th>
                             <th>Status</th>
-                            <th> Tasks</th>
+                            <th>Tasks</th>
+                            <th>Total Hrs</th>
 
 
                         </tr>

@@ -5243,6 +5243,7 @@ class Api extends BaseController
                     $nestedData[] = $rec['p_cat'];
                     $nestedData[] = $rec['p_status'];
                     $tasks_list = $tasks_by_project[$rec['p_id']] ?? [];
+                    $project_raw_total = 0;
                     if (!empty($tasks_list)) {
                         $task_text = '';
                         foreach ($tasks_list as $task) {
@@ -5250,6 +5251,7 @@ class Api extends BaseController
                             $stings = '';
                             foreach ($assigns as $assign) {
                                 $n = $hours_all[$task['t_id']][$assign['tu_u_id']] ?? 0;
+                                $project_raw_total += $n;
                                 $stings .= $assign['u_name'] . ' - <b>' . number_format($this->convertHours($n), 2) . ' hr</b>  , ';
                             }
                             $task_text .= "\r\r<b>Task Title: " . $task['t_title'] . "</b>\r<b>Priority: </b>" . $task['t_priority'] . "\r<b>Posted Date: </b>" . convert_db2display($task['t_createdate']) . "\r<b>Posted By: </b>" . $task['u_name'] . "\r<b>Assigns: </b>" . $stings;
@@ -5258,6 +5260,7 @@ class Api extends BaseController
                     } else {
                         $nestedData[] = 'No Task';
                     }
+                    $nestedData[] = $project_raw_total > 0 ? '<b>' . number_format($this->convertHours($project_raw_total), 2) . ' hrs</b>' : '-';
                     $result[] = $nestedData;
                 }
                 echo json_encode(['draw' => intval($draw), 'recordsTotal' => intval($totalData), 'recordsFiltered' => intval($totalData), 'data' => $result]);
